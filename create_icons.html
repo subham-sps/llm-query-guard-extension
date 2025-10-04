@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator for LLM Query Guard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .icon-container {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        canvas {
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+        }
+        .download-btn {
+            display: block;
+            margin: 5px auto;
+            padding: 5px 10px;
+            background: #007cba;
+            color: white;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        .instructions {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #007cba;
+        }
+    </style>
+</head>
+<body>
+    <h1>🛡️ LLM Query Guard - Icon Generator</h1>
+    
+    <div class="instructions">
+        <h3>Instructions:</h3>
+        <ol>
+            <li>Open this HTML file in your browser</li>
+            <li>Click the download links below each icon to save them</li>
+            <li>Save the icons in the <code>extension/icons/</code> folder with the correct names</li>
+            <li>Alternatively, create your own icons using the design below as reference</li>
+        </ol>
+    </div>
+
+    <div id="icons"></div>
+
+    <script>
+        // Icon sizes to generate
+        const sizes = [16, 32, 48, 128];
+        
+        function createIcon(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Shield shape
+            const centerX = size / 2;
+            const centerY = size / 2;
+            const shieldWidth = size * 0.6;
+            const shieldHeight = size * 0.7;
+            
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY - shieldHeight/2);
+            ctx.lineTo(centerX + shieldWidth/2, centerY - shieldHeight/4);
+            ctx.lineTo(centerX + shieldWidth/2, centerY + shieldHeight/4);
+            ctx.lineTo(centerX, centerY + shieldHeight/2);
+            ctx.lineTo(centerX - shieldWidth/2, centerY + shieldHeight/4);
+            ctx.lineTo(centerX - shieldWidth/2, centerY - shieldHeight/4);
+            ctx.closePath();
+            ctx.fill();
+            
+            // Checkmark or exclamation
+            ctx.fillStyle = '#667eea';
+            ctx.font = `bold ${size * 0.4}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('!', centerX, centerY);
+            
+            return canvas;
+        }
+        
+        function downloadCanvas(canvas, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        // Generate icons
+        const iconsContainer = document.getElementById('icons');
+        
+        sizes.forEach(size => {
+            const container = document.createElement('div');
+            container.className = 'icon-container';
+            
+            const canvas = createIcon(size);
+            container.appendChild(canvas);
+            
+            const label = document.createElement('div');
+            label.textContent = `${size}x${size}`;
+            container.appendChild(label);
+            
+            const downloadBtn = document.createElement('a');
+            downloadBtn.className = 'download-btn';
+            downloadBtn.textContent = 'Download';
+            downloadBtn.href = '#';
+            downloadBtn.onclick = (e) => {
+                e.preventDefault();
+                downloadCanvas(canvas, `icon${size}.png`);
+            };
+            container.appendChild(downloadBtn);
+            
+            iconsContainer.appendChild(container);
+        });
+    </script>
+    
+    <div class="instructions">
+        <h3>Alternative: Create Professional Icons</h3>
+        <p>For better quality icons, you can:</p>
+        <ul>
+            <li>Use design tools like Figma, Sketch, or Canva</li>
+            <li>Create a shield icon with a warning symbol</li>
+            <li>Use the color scheme: Primary #667eea, Secondary #764ba2</li>
+            <li>Export as PNG files with transparent backgrounds</li>
+            <li>Ensure crisp edges at all sizes (16px, 32px, 48px, 128px)</li>
+        </ul>
+    </div>
+</body>
+</html>

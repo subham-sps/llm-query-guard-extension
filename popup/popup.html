@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Sensitive Query Detector</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <span class="icon">🛡️</span>
+                <h1>LLM Query Guard</h1>
+            </div>
+            <div class="status" id="status">
+                <span class="status-indicator" id="status-indicator"></span>
+                <span class="status-text" id="status-text">Checking...</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Backend Status -->
+            <div class="section">
+                <h3>Backend Status</h3>
+                <div class="status-card" id="backend-status">
+                    <div class="loading">Checking backend connection...</div>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="section">
+                <h3>Session Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="queries-checked">0</div>
+                        <div class="stat-label">Queries Checked</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="warnings-shown">0</div>
+                        <div class="stat-label">Warnings Shown</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="queries-blocked">0</div>
+                        <div class="stat-label">Queries Blocked</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div class="section">
+                <h3>Settings</h3>
+                <div class="setting-item">
+                    <label class="toggle">
+                        <input type="checkbox" id="enable-detection" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">Enable Detection</span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label class="toggle">
+                        <input type="checkbox" id="show-warnings" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">Show Warnings</span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label class="toggle">
+                        <input type="checkbox" id="block-sensitive" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">Block Sensitive Queries</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Test Area -->
+            <div class="section">
+                <h3>Test Detection</h3>
+                <textarea 
+                    id="test-query" 
+                    placeholder="Type a query here to test the sensitivity detection..."
+                    rows="3"
+                ></textarea>
+                <button id="test-button" class="test-button">Test Query</button>
+                <div id="test-result" class="test-result"></div>
+            </div>
+
+            <!-- Help -->
+            <div class="section">
+                <h3>Help & Information</h3>
+                <div class="help-content">
+                    <p>This extension helps protect your privacy by detecting potentially sensitive content before you send it to AI chatbots.</p>
+                    <div class="help-links">
+                        <button id="view-categories" class="link-button">View Categories</button>
+                        <button id="report-issue" class="link-button">Report Issue</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="version">v1.0.0</div>
+            <div class="links">
+                <a href="#" id="privacy-policy">Privacy</a>
+                <a href="#" id="about">About</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for categories -->
+    <div id="categories-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detection Categories</h3>
+                <button class="modal-close" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="categories-list">
+                Loading categories...
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
